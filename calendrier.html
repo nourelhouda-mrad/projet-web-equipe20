@@ -1,127 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendrier - CampusHub</title>
-    <!--importer la police Poppins pour rendre le texte plus moderne-->
+
+    <title>CampusHub - Calendrier</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!--Permet d'utiliser des icones-->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <link rel="stylesheet" href="css/style.css">
+    <!-- JavaScript -->
+    <script src="tp.js" defer></script>
+
 </head>
+
 <body>
-    <!-- NAVIGATION -->
+
+    <!-- HEADER -->
     <header>
+
         <div class="logo">
-            <!--affiche l'icone du chapeau universitaire-->
-            <i class="fas fa-graduation-cap"></i>
-            CampusHub
+            Campus<span>Hub</span>
         </div>
 
         <nav>
-            <a href="index.html"><i class="fas fa-house"></i> Accueil</a>
-            <a href="services.html"><i class="fas fa-rocket"></i> Événements</a>
-            <a href="calendrier.html" class="active"><i class="fas fa-calendar"></i> Calendrier</a>
-            <a href="apropos.html" ><i class="fas fa-circle-info"></i> À propos</a>
-            <a href="galerie.html"><i class="fas fa-images"></i> Galerie</a>
-            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
-            <a href="#"><i class="fas fa-search"></i></a>
-            <a href="login.html" class="account">Mon espace <i class="fas fa-chevron-down"></i></a>
+            <a href="index.html">
+                <i class="fas fa-house"></i> Accueil
+            </a>
+
+            <a href="services.html">
+                <i class="fas fa-rocket"></i> Événements
+            </a>
+
+            <a href="calendrier.html" class="active">
+                <i class="fas fa-calendar"></i> Calendrier
+            </a>
+
+            <a href="apropos.html">
+                <i class="fas fa-circle-info"></i> À propos
+            </a>
+
+            <a href="galerie.html">
+                <i class="fas fa-images"></i> Galerie
+            </a>
+
+            <a href="contact.html">
+                <i class="fas fa-envelope"></i> Contact
+            </a>
+
+            <a href="#">
+                <i class="fas fa-search"></i>
+            </a>
+
+            <a href="login.html" class="account">
+                Mon espace <i class="fas fa-chevron-down"></i>
+            </a>
         </nav>
+
     </header>
-    <!-------------------------------------------------------------------------------------------------------->
-<main>
 
-    <section class="intro">
-        <h1>Calendrier des événements 2026</h1>
-        <p>Découvrez les activités organisées par les clubs universitaires.</p>
-    </section>
 
-    <section class="filters">
+    <!-- MAIN -->
+    <main>
 
-        <div class="filter">
-            <label for="filtreFaculte">Université</label>
-            <select id="filtreFaculte">
-                <option value="Toutes">Toutes les universités</option>
-                <option value="ESEN">ESEN</option>
-                <option value="ISCAE">ISCAE</option>
-                <option value="ISAAM">ISAAM</option>
-                <option value="ESC">ESC</option>
-                <option value="ENSI">ENSI</option>
-            </select>
-        </div>
+        <!-- INTRODUCTION -->
+        <section class="intro">
 
-        <div class="filter">
-            <label for="filtreCategorie">Catégorie</label>
-            <select id="filtreCategorie">
-                <option value="Toutes">Toutes les catégories</option>
-                <option value="Conférence">Conférence</option>
-                <option value="Hackathon">Hackathon</option>
-                <option value="Formation">Formation</option>
-                <option value="Autre">Autre</option>
-            </select>
-        </div>
+            <h1>Calendrier des événements 2026</h1>
 
-        <div class="filter">
-            <label for="filtreMois">Mois</label>
-            <select id="filtreMois">
-                <option value="0">Janvier</option>
-                <option value="1">Février</option>
-                <option value="2">Mars</option>
-                <option value="3">Avril</option>
-                <option value="4">Mai</option>
-                <option value="5">Juin</option>
-                <option value="6">Juillet</option>
-                <option value="7">Août</option>
-                <option value="8">Septembre</option>
-                <option value="9">Octobre</option>
-                <option value="10">Novembre</option>
-                <option value="11" selected>Décembre</option>
-            </select>
-        </div>
+            <p>
+                Découvrez les activités organisées par les clubs universitaires.
+            </p>
 
-    </section>
+        </section>
 
-    <section class="calendar-container">
 
-        <div class="calendar-header">
-            <button id="btnPrec">❮</button>
-            <h2 id="titreMois">Décembre 2026</h2>
-            <button id="btnSuiv">❯</button>
-        </div>
+        <!-- FILTERS -->
+        <section class="filters">
 
-        <table class="calendar">
-            <thead>
-                <tr>
-                    <th>Lun</th>
-                    <th>Mar</th>
-                    <th>Mer</th>
-                    <th>Jeu</th>
-                    <th>Ven</th>
-                    <th>Sam</th>
-                    <th>Dim</th>
-                </tr>
-            </thead>
+            <div class="filter">
 
-            <tbody id="corpsCalendrier"></tbody>
-        </table>
+                <label for="filtreFaculte">Université</label>
 
-    </section>
+                <select id="filtreFaculte">
 
-    <section class="events-section">
-        <h2 id="titreEvenements">Événements du mois</h2>
-        <div id="listeEvenements" class="events-list"></div>
-    </section>
+                    <option value="Toutes">Toutes les universités</option>
+                    <option value="ESEN">ESEN</option>
+                    <option value="ISCAE">ISCAE</option>
+                    <option value="ISAAM">ISAAM</option>
+                    <option value="ESC">ESC</option>
+                    <option value="ENSI">ENSI</option>
 
-</main>
+                </select>
 
-<footer>
-    <p>© 2026 CampusHub - Tous droits réservés</p>
-    <p>Contact : contact@campushub.tn</p>
-</footer>
+            </div>
+
+
+            <div class="filter">
+
+                <label for="filtreCategorie">Catégorie</label>
+
+                <select id="filtreCategorie">
+
+                    <option value="Toutes">Toutes les catégories</option>
+                    <option value="Conférence">Conférence</option>
+                    <option value="Hackathon">Hackathon</option>
+                    <option value="Formation">Formation</option>
+                    <option value="Autre">Autre</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter">
+
+                <label for="filtreMois">Mois</label>
+
+                <select id="filtreMois">
+
+                    <option value="0">Janvier</option>
+                    <option value="1">Février</option>
+                    <option value="2">Mars</option>
+                    <option value="3">Avril</option>
+                    <option value="4">Mai</option>
+                    <option value="5">Juin</option>
+                    <option value="6">Juillet</option>
+                    <option value="7">Août</option>
+                    <option value="8">Septembre</option>
+                    <option value="9">Octobre</option>
+                    <option value="10">Novembre</option>
+                    <option value="11" selected>Décembre</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR -->
+        <section class="calendar-container">
+
+            <div class="calendar-header">
+
+                <button type="button" id="btnPrec">❮</button>
+
+                <h2 id="titreMois">Décembre 2026</h2>
+
+                <button type="button" id="btnSuiv">❯</button>
+
+            </div>
+
+
+            <table class="calendar">
+
+                <thead>
+
+                    <tr>
+                        <th>Lun</th>
+                        <th>Mar</th>
+                        <th>Mer</th>
+                        <th>Jeu</th>
+                        <th>Ven</th>
+                        <th>Sam</th>
+                        <th>Dim</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="corpsCalendrier"></tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- EVENTS -->
+        <section class="events-section">
+
+            <h2 id="titreEvenements">Événements du mois</h2>
+
+            <div id="listeEvenements" class="events-list"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 CampusHub - Tous droits réservés</p>
+
+        <p>Contact : contact@campushub.tn</p>
+
+    </footer>
+
 </body>
+
 </html>
