@@ -537,6 +537,102 @@ input{
 /*----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /* -----------------------------------------------------------------------CALENDRIER ---------------------------------------------------------------------------------------------------------------*/
 
+
+
+/* ==============================
+   1. VARIABLES AND GENERAL STYLE
+============================== */
+
+:root {
+    --lavande-claire: #EDE4FF;
+    --violet-pastel: #D8C5FA;
+    --violet-doux: #A987E8;
+    --violet-fonce: #58349A;
+    --blanc: #FFFFFF;
+    --texte: #2B1E40;
+    --texte-gris: #5D5370;
+    --ombre: 0 4px 12px rgba(88, 52, 154, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FAF8FF;
+    color: var(--texte);
+}
+
+
+/* ==============================
+   2. HEADER AND NAVIGATION
+============================== */
+
+header {
+    background-color: var(--blanc);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: var(--ombre);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--violet-fonce);
+}
+
+.logo span {
+    color: var(--violet-doux);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texte);
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--violet-doux);
+}
+
+nav a i {
+    margin-right: 4px;
+}
+
+.account {
+    background-color: var(--violet-fonce);
+    color: white;
+    padding: 9px 18px;
+    border-radius: 8px;
+}
+
+.account:hover {
+    background-color: var(--violet-doux);
+    color: white;
+}
+
+
+/* ==============================
+   3. INTRODUCTION
+============================== */
+
 .intro {
     text-align: center;
     padding: 45px 20px 30px;
@@ -550,10 +646,13 @@ input{
 
 .intro p {
     color: var(--texte-gris);
+    font-size: 14px;
 }
 
 
-/* FILTERS */
+/* ==============================
+   4. FILTERS
+============================== */
 
 .filters {
     display: flex;
@@ -582,9 +681,13 @@ input{
     color: var(--texte);
     font-family: inherit;
     min-width: 190px;
+    cursor: pointer;
 }
 
-/* CALENDAR */
+
+/* ==============================
+   5. CALENDAR
+============================== */
 
 .calendar-container {
     background-color: white;
@@ -615,6 +718,7 @@ input{
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
+    transition: 0.3s;
 }
 
 .calendar-header button:hover {
@@ -657,6 +761,10 @@ input{
     cursor: default;
 }
 
+.calendar td.empty:hover {
+    background-color: #FAF8FF;
+}
+
 .day-number {
     font-weight: 600;
 }
@@ -670,7 +778,10 @@ input{
     margin-top: 8px;
 }
 
-/* EVENTS */
+
+/* ==============================
+   6. EVENTS SECTION
+============================== */
 
 .events-section {
     max-width: 1000px;
@@ -724,7 +835,9 @@ input{
 }
 
 
-/* RESERVATION BUTTON */
+/* ==============================
+   7. RESERVATION BUTTON
+============================== */
 
 .btn-reserver {
     display: inline-block;
@@ -744,7 +857,28 @@ input{
     transform: translateY(-2px);
 }
 
-/* RESPONSIVE */
+
+/* ==============================
+   8. FOOTER
+============================== */
+
+footer {
+    background-color: var(--violet-fonce);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+/* ==============================
+   9. RESPONSIVE DESIGN
+============================== */
 
 @media screen and (max-width: 700px) {
 
@@ -758,6 +892,15 @@ input{
 
     .intro h1 {
         font-size: 23px;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filter select {
+        width: 250px;
     }
 
     .calendar-container {
@@ -781,15 +924,12 @@ input{
         font-size: 17px;
     }
 
-    .filters {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .filter select {
-        width: 250px;
+    .events-section {
+        margin: 20px auto;
+        padding: 15px;
     }
 }
+
 /*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /*-----------------------------------------------------------------------------------------galerie--------------------------------------------------------------------------------*/
 
@@ -1118,4 +1258,4 @@ select option {
     }
 
 }
-/*----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+/*----------------------------------------------
