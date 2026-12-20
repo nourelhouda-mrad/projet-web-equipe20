@@ -537,6 +537,87 @@ input{
 /*----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /* -----------------------------------------------------------------------CALENDRIER ---------------------------------------------------------------------------------------------------------------*/
 
+
+:root {
+    --lavande-claire: #EDE4FF;
+    --violet-pastel: #D8C5FA;
+    --violet-doux: #A987E8;
+    --violet-fonce: #58349A;
+    --blanc: #FFFFFF;
+    --texte: #2B1E40;
+    --texte-gris: #5D5370;
+    --ombre: 0 4px 12px rgba(88, 52, 154, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FAF8FF;
+    color: var(--texte);
+}
+
+/* HEADER */
+
+header {
+    background-color: var(--blanc);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--ombre);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--violet-fonce);
+}
+
+.logo span {
+    color: var(--violet-doux);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texte);
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--violet-doux);
+}
+
+.login-link {
+    background-color: var(--violet-fonce);
+    color: white;
+    padding: 9px 18px;
+    border-radius: 8px;
+}
+
+.login-link:hover {
+    background-color: var(--violet-doux);
+    color: white;
+}
+
+/* INTRODUCTION */
+
 .intro {
     text-align: center;
     padding: 45px 20px 30px;
@@ -551,7 +632,6 @@ input{
 .intro p {
     color: var(--texte-gris);
 }
-
 
 /* FILTERS */
 
@@ -723,7 +803,6 @@ input{
     margin-top: 8px;
 }
 
-
 /* RESERVATION BUTTON */
 
 .btn-reserver {
@@ -742,6 +821,21 @@ input{
 .btn-reserver:hover {
     background-color: var(--violet-doux);
     transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    background-color: var(--violet-fonce);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px;
 }
 
 /* RESPONSIVE */
@@ -790,6 +884,7 @@ input{
         width: 250px;
     }
 }
+
 /*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /*-----------------------------------------------------------------------------------------galerie--------------------------------------------------------------------------------*/
 
@@ -1118,4 +1213,4 @@ select option {
     }
 
 }
-/*----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+/*----------------------------------------------
