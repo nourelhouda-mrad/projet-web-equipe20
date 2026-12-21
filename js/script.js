@@ -454,4 +454,36 @@ function testmail(m) {
     return false;
   }
 }
+//java pour page index 
+// ===== Compteurs animés (page Accueil) =====
 
+// Compte de 0 jusqu'à "fin" dans l'élément qui a cet id
+function compter(id, fin, suffixe) {
+  const element = document.getElementById(id);
+  let nombre = 0;
+
+  const minuteur = setInterval(function () {
+    nombre = nombre + 1;
+    element.textContent = Math.round(fin * nombre / 40) + suffixe;
+
+    if (nombre === 40) {
+      clearInterval(minuteur); // on arrête après 40 étapes
+    }
+  }, 35);
+}
+
+const chiffres = document.getElementById("chiffres");
+
+// Le "if" évite une erreur sur les autres pages
+if (chiffres) {
+  // Lancer les compteurs quand la section devient visible
+  const observateur = new IntersectionObserver(function (entrees) {
+    if (entrees[0].isIntersecting) {
+      compter("nbEvenements", 120, "+");
+      compter("nbFacultes", 6, "");
+      compter("nbEtudiants", 10, "K+");
+      observateur.disconnect(); // une seule fois
+    }
+  });
+  observateur.observe(chiffres);
+}
