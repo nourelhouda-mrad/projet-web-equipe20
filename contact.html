@@ -16,23 +16,21 @@
   </head>
   <body>
     <header>
-      <div class="logo">
-          <!--affiche l'icone du chapeau universitaire-->
-          <i class="fas fa-graduation-cap"></i>
-          CampusHub
-      </div>
-       <nav>
-          <a href="index.html"><i class="fas fa-house"></i> Accueil</a>
-          <a href="services.html"><i class="fas fa-rocket"></i> Événements</a>
-          <a href="calendrier.html"><i class="fas fa-calendar"></i> Calendrier</a>
-          <a href="apropos.html" ><i class="fas fa-circle-info"></i> À propos</a>
-          <a href="galerie.html"><i class="fas fa-images"></i> Galerie</a>
-          <a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
-          <a href="#"><i class="fas fa-search"></i></a>
-          <a href="login.html" class="account">Mon espace <i class="fas fa-chevron-down"></i></a>
+      <div class="logo"><i class="fas fa-graduation-cap"></i> Campus<span>Hub</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html" >Accueil</a></li>
+          <li><a href="services.html">Événements</a></li>
+          <li><a href="calendrier.html">Calendrier</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="login.html" class="account">Mon espace</a></li>
+        </ul>
       </nav>
-  </header>
-  <img src="../images/header.png" width="1900px" height="200px" id="imghead">
+    </header>
+
+    <img src="images/image2.jpeg" width="1900px" height="200px" id="imghead">
     <main id="mcontact">
  
       <section id="contact1" class="sec" >
@@ -44,23 +42,24 @@
         </p>
         <ul id="liste-ul">
           <li id="tlfimg" class="ligne">
-            <img src="../images/téléphone.jpeg" width="50px" height="50px" />
+            
+              <i class="fa-solid fa-phone"></i>
           </li>
           <span id="tlf">+216 71 000 000</span>
         </ul>
         <ul>
           <li id="emailimg" class="ligne">
-            <img src="../images/email.jpeg" width="50px" height="50px" />
+            <i class="fa-solid fa-envelope"></i>
           </li>
           <span id="email-contact">contact@campushub.tn</span>
         </ul>
         <ul>
           <li id="localimg" class="ligne">
-            <img src="../images/localisation.jpeg" width="50px" height="50px" />
+            <i class="fa-solid fa-map-location-dot"></i>
           </li>
           <span id="local">Campus Universitaire, Tunis</span>
         </ul>
-       <center><img src="../images/Fille.jpeg" width="200px" height="200px" id="imgfille"/></center>
+       <center><img src="images/imagef.png" width="400px" height="300px" id="imgfille"/></center>
       </section>
        <section id="section-formulaire" class="sec">
         <form id="formulaire-contact" onsubmit="return verif()" >
@@ -68,7 +67,8 @@
             <legend>
               <h4 id="titre-formulaire">Formulaire de Contact</h4>
             </legend>
-            <label>Nom</label> <br/><input
+            <label>Nom</label> <br/>
+            <input
               type="text"
               placeholder="-------------------Saisir votre nom----------------------" id="nom" onblur="verifNom()"/>
               <span id="erreurNom"></span>
@@ -96,16 +96,14 @@
         </form>
        </section>
 <br></main>
-
     <!--FOOTER-->
     <footer>
       <p><strong>CampusHub</strong> — Site web clubs, événements, hackathons et formations</p>
       <p>
-          <a href="mailto:contact@campushub.tn">contact@campushub.tn</a> |
-          <a href="tel:+21671000000">+216 71 000 000</a> |
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:contact@campushub.tn">contact@campushub.tn</a> |
+        <a href="tel:+21671000000">+216 71 000 000</a> |
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
-  </footer>
+      </footer>
   </body>
 </html>
-
