@@ -1,82 +1,108 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Accueil - CampusHub </title>
-<!--importer la police Poppins pour rendre le texte plus moderne-->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!--Permet d'utiliser des icones-->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="css/style.css" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - CampusHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- NAVIGATION -->
-    <header>
-        <div class="logo">
-            <!--affiche l'icone du chapeau universitaire-->
-            <i class="fas fa-graduation-cap"></i>
-            CampusHub
-        </div>
+  <!-- NAVIGATION -->
+  <header>
+    <div class="logo"><i class="fas fa-graduation-cap"></i> Campus<span>Hub</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Accueil</a></li>
+        <li><a href="services.html">Événements</a></li>
+        <li><a href="calendrier.html">Calendrier</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="account">Mon espace</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        <nav>
-            <a href="index.html"class="active"><i class="fas fa-house"></i> Accueil</a>
-            <a href="services.html"><i class="fas fa-rocket"></i> Événements</a>
-            <a href="calendrier.html"><i class="fas fa-calendar"></i> Calendrier</a>
-            <a href="apropos.html" ><i class="fas fa-circle-info"></i> À propos</a>
-            <a href="galerie.html"><i class="fas fa-images"></i> Galerie</a>
-            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
-            <a href="login.html" class="account">Mon espace</a>
-        </nav>
-    </header>
-<!-------------------------------------------------------------------------------------------------------->
   <main>
-    
-    <section class="top">
-      <h1>CampusHub</h1>
-      <p>Découvrez les clubs, hackathons, formations certifiées et événements de toutes les facultés.</p>
-      <p><em>Connectez • Participez • Profitez</em></p>
-      <a href="services.html" class="bouton">Découvrir les événements</a>
-      <a href="#chiffres" class="boutonsec">Voir les chiffres</a>
+    <!-- BANNIÈRE (image en arrière-plan, définie dans le CSS) -->
+    <section class="top accueil">
+      <div class="top-texte">
+        <p class="surtitre"><em>Connectez • Participez • Profitez</em></p>
+        <h1>Toute la vie du campus,<br><span>au même endroit</span></h1>
+        <p>Découvrez les clubs, hackathons, formations certifiées et événements de toutes les facultés.</p>
+        <div class="actions">
+          <a href="services.html" class="bouton">Découvrir les événements</a>
+          <a href="#chiffres" class="boutonsec">Voir les chiffres</a>
+        </div>
+      </div>
     </section>
 
-    <section id="chiffres" class="sectionchiffres">
+    <!-- SERVICES : liens vers les autres pages -->
+    <section class="section">
+      <h2>Explorez CampusHub</h2>
+      <div class="grille-cartes">
+        <article class="carte">
+          <i class="fas fa-rocket"></i>
+          <h3>Événements</h3>
+          <p>Hackathons, conférences et formations certifiées.</p>
+          <a href="services.html">Voir le catalogue</a>
+        </article>
+        <article class="carte">
+          <i class="fas fa-calendar-days"></i>
+          <h3>Calendrier</h3>
+          <p>Les dates à retenir pour ne rien manquer.</p>
+          <a href="calendrier.html">Consulter les dates</a>
+        </article>
+        <article class="carte">
+          <i class="fas fa-images"></i>
+          <h3>Galerie</h3>
+          <p>Les meilleurs moments en images et en vidéo.</p>
+          <a href="galerie.html">Parcourir la galerie</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHIFFRES -->
+    <section id="chiffres" class="section bande">
       <h2>En chiffres</h2>
       <div class="grille-cartes">
         <article class="carte">
-          <h3>120+</h3>
-          <p>Événements, hackathons et formations certifiées</p>
+          <i class="fas fa-calendar-check"></i>
+          <h3 id="nbEvenements">120+</h3>
+          <p>Événements et formations</p>
         </article>
-
         <article class="carte">
-          <h3>6</h3>
-          <p>Facultés et clubs actifs sur le campus</p>
+          <i class="fas fa-building-columns"></i>
+          <h3 id="nbFacultes">6</h3>
+          <p>Facultés et clubs actifs</p>
         </article>
-
         <article class="carte">
-          <h3>10K+</h3>
-          <p>Étudiants inscrits et connectés</p>
+          <i class="fas fa-users"></i>
+          <h3 id="nbEtudiants">10K+</h3>
+          <p>Étudiants inscrits</p>
         </article>
       </div>
     </section>
 
     <aside class="infos">
-      <h2>Inscription & Intérêts</h2>
-      <p>Allez sur la page <a href="contact.html">Contact</a> pour choisir vos centres d'intérêt et enregistrer vos informations.</p>
+      <h2>Inscription et intérêts</h2>
+      <p>Choisissez vos centres d’intérêt et enregistrez vos informations.</p>
+      <a href="contact.html" class="bouton">S’inscrire</a>
     </aside>
   </main>
 
   <footer>
-    <p><strong>CampusHub</strong> — Site web clubs, événements, hackathons et formations</p>
-    <p>
-      <a href="mailto:contact@campushub.tn">contact@campushub.tn</a> |
-      <a href="tel:+21671000000">+216 71 000 000</a> |
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </p>
+    <p><strong>CampusHub</strong><br>Clubs, événements, hackathons et formations</p>
+    <ul>
+      <li><a href="mailto:contact@campushub.tn">contact@campushub.tn</a></li>
+      <li><a href="tel:+21671000000">+216 71 000 000</a></li>
+      <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
   </footer>
 
   <script src="js/script.js"></script>
 </body>
 </html>
+      
