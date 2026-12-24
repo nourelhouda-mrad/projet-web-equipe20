@@ -89,107 +89,117 @@
   /*-------------------------------------------------------------------------------------------------------------------------------------------------*/
   /*-----------------------------------------------------------page index ------------------------------------------------------------*/
   /* Bannière principale */
-  .top {
-    background-image: linear-gradient(120deg, var(--couleur-foncee), var(--couleur-principale));
-    color: var(--couleur-blanc);
-    padding: 70px 30px;
-  }
-  
-  .top h1 {
-    font-size: 40px;
-    margin-bottom: 10px;
-  }
-  
-  .top h1::after {
-    content: " ★";
-    color: #f5c518;
-  }
-  
-  .top p {
-    font-size: 18px;
-    margin-bottom: 14px;
-    max-width: 650px;
-  }
-  
-  .bouton {
-    display: inline-block;
-    text-decoration: none;
-    background-color: var(--couleur-blanc);
-    color: var(--couleur-principale);
-    font-weight: bold;
-    padding: 10px 18px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-  
-  .bouton:hover,
-  .bouton:focus {
-    background-color: #e6ddff;
-  }
-  
-  .boutonsec {
-    display: inline-block;
-    color: var(--couleur-blanc);
-    text-decoration: none;
-    font-weight: bold;
-    padding: 10px 16px;
-    border: 1px solid var(--couleur-blanc);
-    border-radius: 8px;
-    margin-left: 10px;
-    margin-top: 8px;
-  }
-  
-  .boutonsec:hover,
-  .boutonsec:focus {
-    background-color: var(--couleur-foncee);
-  }
-  
-  /* sectionchiffres */
-  .sectionchiffres{
-    padding: 40px 30px;
-  }
-  .sectionchiffres h2,
-  .infos h2 {
-    font-size: 26px;
-    color: var(--couleur-foncee);
-    margin-bottom: 20px;
-  }
-  
-  .grille-cartes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  
-  .carte {
-    background-color: var(--couleur-blanc);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #dfd6fc;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  }
-  
-  .carte h3 {
-    font-size: 28px;
-    color: var(--couleur-principale);
-    margin-bottom: 8px;
-  }
-  
-  /* Bloc info */
-  .infos {
-    background-color: var(--couleur-blanc);
-    margin: 0 30px 40px;
-    padding: 20px;
-    border-left: 5px solid var(--couleur-principale);
-    border-radius: 8px;
-  }
-  
-  .infos a {
-    color: var(--couleur-principale);
-    font-weight: bold;
-  }
+ /* ===== Variables ===== */
+:root {
+  --couleur-principale: #4a238c;
+  --couleur-foncee: #241159;
+  --couleur-claire: #f4f0ff;
+  --couleur-accent: #f5c518;
+  --couleur-blanc: #ffffff;
+  --police: 'Poppins', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--police); line-height: 1.6; background-color: var(--couleur-claire); color: var(--couleur-foncee); }
+img { max-width: 100%; }
+
+/* ===== Header et menu (Grid) ===== */
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 14px 6%;
+  background-color: var(--couleur-blanc);
+  box-shadow: 0 2px 16px rgba(36, 17, 89, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo { font-size: 1.3rem; font-weight: 800; color: var(--couleur-principale); }
+.logo span { color: var(--couleur-foncee); }
+nav ul { display: grid; grid-auto-flow: column; justify-content: end; align-items: center; gap: 1.6rem; list-style: none; }
+nav a { position: relative; text-decoration: none; color: var(--couleur-foncee); font-size: 0.85rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+/* Trait qui apparaît sous le lien */
+nav a::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px; background-color: var(--couleur-accent); transition: 0.3s; }
+nav a:hover::after, nav a:focus::after, nav a.active::after { width: 100%; }
+nav a.account { background-color: var(--couleur-principale); color: var(--couleur-blanc); padding: 8px 18px; border-radius: 25px; }
+nav a.account::after { display: none; }
+nav a.account:hover, nav a.account:focus { background-color: var(--couleur-foncee); }
+
+/* ===== Bannière ===== */
+.top { display: grid; align-items: center; padding: 60px 6%; color: var(--couleur-blanc); background-image: linear-gradient(120deg, var(--couleur-foncee), var(--couleur-principale)); }
+/* Image en arrière-plan sous un dégradé pour garder le texte lisible */
+.top.accueil {
+  min-height: 85vh;
+  background-image: linear-gradient(90deg, rgba(36, 17, 89, 0.93), rgba(36, 17, 89, 0.45)), url("pic.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.top-texte { max-width: 40rem; animation: entree 0.9s ease both; }
+.surtitre { color: var(--couleur-accent); font-weight: 600; }
+.top h1 { font-size: 3.2rem; line-height: 1.2; margin: 10px 0 18px; }
+.top h1 span { color: var(--couleur-accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* ===== Boutons ===== */
+.bouton, .boutonsec { display: inline-block; padding: 12px 24px; border: 2px solid var(--couleur-blanc); border-radius: 8px; font-weight: 700; text-align: center; text-decoration: none; transition: 0.3s; }
+.bouton { background-color: var(--couleur-blanc); color: var(--couleur-principale); }
+.boutonsec { color: var(--couleur-blanc); }
+.bouton:hover, .bouton:focus, .boutonsec:hover, .boutonsec:focus { background-color: var(--couleur-accent); border-color: var(--couleur-accent); color: var(--couleur-foncee); transform: translateY(-3px); }
+
+/* ===== Sections et cartes ===== */
+.section { padding: 70px 6%; }
+.bande { background-color: var(--couleur-blanc); }
+h2 { font-size: 1.8rem; text-align: center; margin-bottom: 30px; }
+h2::after { content: ""; display: block; width: 60px; height: 4px; margin: 8px auto 0; background-color: var(--couleur-accent); }
+.grille-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.carte { background-color: var(--couleur-blanc); padding: 32px 24px; text-align: center; border-radius: 14px; border-bottom: 4px solid var(--couleur-principale); box-shadow: 0 8px 24px rgba(36, 17, 89, 0.08); transition: 0.3s; }
+.carte:hover { transform: translateY(-8px); border-bottom-color: var(--couleur-accent); }
+.carte i { font-size: 2rem; color: var(--couleur-principale); }
+.carte h3 { font-size: 1.4rem; margin: 8px 0; color: var(--couleur-principale); }
+.bande h3 { font-size: 2.4rem; }
+.carte a { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--couleur-principale); text-decoration: none; transition: 0.3s; }
+.carte a:hover, .carte a:focus { text-decoration: underline; }
+
+/* ===== Appel à l'inscription ===== */
+.infos { margin: 70px 6%; padding: 40px 24px; text-align: center; border-radius: 18px; color: var(--couleur-blanc); background-image: linear-gradient(120deg, var(--couleur-foncee), var(--couleur-principale)); }
+.infos .bouton { margin-top: 20px; }
+
+/* ===== Footer (Grid) ===== */
+footer { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 35px 6%; background-color: var(--couleur-foncee); color: var(--couleur-blanc); }
+footer ul { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; }
+footer a { color: var(--couleur-claire); text-decoration: none; transition: 0.3s; }
+footer a:hover, footer a:focus { color: var(--couleur-accent); }
+
+/* ===== Animation d'entrée ===== */
+@keyframes entree {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Tablette ===== */
+@media (max-width: 768px) {
+  html { scroll-padding-top: 140px; }
+  header { grid-template-columns: 1fr; justify-items: center; }
+  nav ul { grid-auto-flow: row; grid-template-columns: repeat(4, auto); justify-content: center; justify-items: center; gap: 0.6rem 1.2rem; }
+  .top { text-align: center; }
+  .top h1 { font-size: 2.4rem; }
+  .actions { justify-content: center; }
+  .top.accueil { background-image: linear-gradient(rgba(36, 17, 89, 0.85), rgba(36, 17, 89, 0.75)), url("pic.jpg"); }
+  .grille-cartes, footer { grid-template-columns: 1fr; }
+  footer { text-align: center; }
+  footer ul { justify-content: center; }
+}
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+  header { padding: 8px; gap: 0.3rem; }
+  nav a { font-size: 0.72rem; }
+  nav a.account { padding: 3px 10px; }
+  .top, .section { padding: 45px 20px; }
+  .top h1 { font-size: 1.9rem; }
+  .infos { margin: 40px 20px; }
+}
   /*-------------------------------------------------------------------------------------------------------------------------------------------------*/
   /*-------------------------------------------------------------decouverte(gellerie)------------------------------------------------------------------*/
   html, body {
