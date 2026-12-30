@@ -133,7 +133,7 @@ footer a:hover, footer a:focus { color: var(--couleur-accent); }
   /* Image en arrière-plan sous un dégradé pour garder le texte lisible */
 .top.accueil {
   min-height: 85vh;
-  background-image: linear-gradient(90deg, rgba(36, 17, 89, 0.93), rgba(36, 17, 89, 0.45)), url("../images/pic.jpeg");
+  background-image: linear-gradient(90deg, rgba(36, 17, 89, 0.93), rgba(36, 17, 89, 0.45)), url("../images/pic.png");
   background-size: cover;
   background-position: center;
 }
@@ -418,7 +418,8 @@ html, body {
   line-height: 1.7;
 }
 
-/* TEAM SECTION  (page à propos)*/
+/* TEAM SECTION (page à propos) */
+
 .team {
   margin-top: 28px;
   padding: 25px;
@@ -436,28 +437,39 @@ html, body {
 .team > p {
   font-size: 13px;
   color: #51416f;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .team-members {
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 35px;
   flex-wrap: wrap;
 }
 
 .member {
-  width: 65px;
-  height: 65px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
+  overflow: hidden;
   background: white;
   border: 4px solid white;
-  box-shadow: 0 3px 10px rgba(65, 40, 120, 0.2);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #7544cf;
-  font-size: 25px;
+  box-shadow: 0 3px 12px rgba(65, 40, 120, 0.2);
+  transition: 0.3s;
+}
+
+.member img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 50%;
+}
+
+.member:hover {
+  transform: scale(1.08);
+  box-shadow: 0 5px 15px rgba(65, 40, 120, 0.3);
 }
 /*---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /* RESPONSIVE : Adaptation aux téléphones (a propos)*/
@@ -1300,4 +1312,200 @@ select option {
   }
 
 }
-/*-
+/*----------------------------------------------------------- sercice--------------------------------------------------------------------------------------------*/
+
+btn-primary {
+  display: inline-block;
+  background: #58349a;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #241159;
+  color:#f4f0ff ;
+  border-radius: 25px;
+  width: 150px;
+  text-decoration: none;
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: #ede4ff;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #58349a;
+}
+
+.hero p {
+  color: #5a5772;
+  font-size: 15px;
+}
+
+
+/* EVENTS SECTION */
+
+.section-block {
+  padding: 55px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #5a5772;
+}
+
+/* FILTERS */
+
+.filters-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.filters-row select,
+.filters-row input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #d8c5fa;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
+
+/* EVENT CARDS */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.event-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(88,52,154,0.12);
+}
+
+.event-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.event-info {
+  padding: 18px;
+}
+
+.event-info h3 {
+  color: #58349a;
+  margin: 10px 0;
+}
+
+.event-info p {
+  font-size: 13px;
+  margin-bottom: 7px;
+  color: #5a5772;
+}
+
+.event-category {
+  display: inline-block;
+  background: #ede4ff;
+  color: #58349a;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+
+.event-info .btn-primary {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#nombreEvenements {
+  color: #5a5772;
+  font-size: 14px;
+}
+
+#aucunEvenement {
+  text-align: center;
+  padding: 30px;
+  color: #5a5772;
+}
+
+/* CALENDAR BANNER */
+
+.calendar-banner {
+  text-align: center;
+  background: #ede4ff;
+  margin: 30px 7% 55px;
+  padding: 35px;
+  border-radius: 12px;
+}
+
+.calendar-banner h2 {
+  margin-bottom: 10px;
+}
+
+.calendar-banner p {
+  margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-container {
+      justify-content: center;
+  }
+
+  nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+  }
+}
+
+@media (max-width: 550px) {
+  .cards-grid {
+      grid-template-columns: 1fr;
+  }
+
+  .filters-row {
+      flex-direction: column;
+  }
+
+  .footer-grid {
+      grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+      font-size: 28px;
+  }
+}
