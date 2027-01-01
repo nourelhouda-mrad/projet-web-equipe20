@@ -12,16 +12,16 @@ https://nourelhouda-mrad.github.io/projet-web-equipe20/
 
 | Nom et prénom | Rôle |
 |---|---|
-| Nour Elhouda Mrad | À compléter |
-| Salsabil Baidi | À compléter |
-| Ines Selmi | À compléter |
-| Asma Grichi | À compléter |
+| Nour Elhouda Mrad | Chef du groupe |
+| Salsabil Baidi | Partie HTML + CSS + JS |
+| Ines Selmi | Partie HTML + CSS + JS |
+| Asma Grichi | Partie HTML + CSS + JS|
 
 ## Répartition des tâches
 
-- **Nour Elhouda** : pages Accueil, Événements, À propos, Galerie et Connexion, feuille de style.
+- **Nour Elhouda** : pages  À propos, Galerie et Connexion, (HTML + CSS).
 - **Salsabil** : page Contact, style et validation du formulaire.
-- **Ines** : page Calendrier et son JavaScript, style.
+- **Ines** : page Calendrier et son JavaScript, style et page évènement HTML + CSS .
 - **Asma** : participation aux pages Accueil et Calendrier, style.
 
 ## Pages du site
