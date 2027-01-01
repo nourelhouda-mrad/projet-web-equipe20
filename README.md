@@ -22,7 +22,7 @@ https://nourelhouda-mrad.github.io/projet-web-equipe20/
 - **Nour Elhouda** : pages  À propos, Galerie et Connexion, (HTML + CSS).
 - **Salsabil** : page Contact, style et validation du formulaire.
 - **Ines** : page Calendrier et son JavaScript, style et page évènement HTML + CSS .
-- **Asma** : participation aux pages Accueil et Calendrier, style.
+- **Asma** : page Accueil et page Événements (HTML+CSS+JAVA)
 
 ## Pages du site
 
