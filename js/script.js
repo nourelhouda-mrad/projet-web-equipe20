@@ -8,7 +8,7 @@ const evenements = [
         date: "2026-01-10",
         heure: "10:00",
         lieu: "ESEN",
-        categorie: "Autre"
+        categorie: "Autre",
     },
     {
         titre: "Tournoi d'échecs",
@@ -316,7 +316,7 @@ function afficherEvenements() {
 
             <br>
 
-            <a href="connexion.html" class="btn-reserver">
+            <a href="login.html" class="btn-reserver">
                 Réserver ma place
             </a>
         `;
@@ -388,71 +388,71 @@ afficherEvenements();
 
 // contact 
 function verifNom() {
-  let nom = document.getElementById("nom").value.trim();
-  let erreur = document.getElementById("erreurNom");
-  let champ = document.getElementById("nom");
+    let nom = document.getElementById("nom").value.trim();
+    let erreur = document.getElementById("erreurNom");
+    let champ = document.getElementById("nom");
 
-  if (nom == "" || nom.length > 30 || isalpha(nom) == false) {
-      champ.style.backgroundColor = "red";
-      erreur.textContent = "Nom invalide !";
-      erreur.style.color = "red";
-      return false;
-  } 
-  else {
-      champ.style.backgroundColor = "lightgreen";
-      erreur.textContent = "";
-      return true;
-  }
+    if (nom == "" || nom.length > 30 || isalpha(nom) == false) {
+        champ.style.backgroundColor = "red";
+        erreur.textContent = "Nom invalide !";
+        erreur.style.color = "red";
+        return false;
+    } 
+    else {
+        champ.style.backgroundColor = "lightgreen";
+        erreur.textContent = "";
+        return true;
+    }
 }
 function verifPrenom() {
-  let prenom = document.getElementById("prenom").value.trim();
-  let erreur = document.getElementById("erreurPrenom");
-  let champ = document.getElementById("prenom");
+    let prenom = document.getElementById("prenom").value.trim();
+    let erreur = document.getElementById("erreurPrenom");
+    let champ = document.getElementById("prenom");
 
-  if (prenom== "" || prenom.length > 30 || isalpha(prenom) == false) {
-      champ.style.backgroundColor = "red";
-      erreur.textContent = "Prenom invalide !";
-      erreur.style.color = "red";
-      return false;
-  } 
-  else {
-      champ.style.backgroundColor = "lightgreen";
-      erreur.textContent = "";
-      return true;
-  }
+    if (prenom== "" || prenom.length > 30 || isalpha(prenom) == false) {
+        champ.style.backgroundColor = "red";
+        erreur.textContent = "Prenom invalide !";
+        erreur.style.color = "red";
+        return false;
+    } 
+    else {
+        champ.style.backgroundColor = "lightgreen";
+        erreur.textContent = "";
+        return true;
+    }
 }
 function verifemail() {
-  let email = document.getElementById("email").value.trim();
-  let erreur = document.getElementById("erreurEmail");
-  let champ = document.getElementById("email");
+    let email = document.getElementById("email").value.trim();
+    let erreur = document.getElementById("erreurEmail");
+    let champ = document.getElementById("email");
 
-  if (email == "" || email.indexOf("@") == -1 || testmail(email)) {
-      champ.style.backgroundColor = "red";
-      erreur.textContent = "email invalide !";
-      erreur.style.color = "red";
-      return false;
-  } 
-  else {
-      champ.style.backgroundColor = "lightgreen";
-      erreur.textContent = "";
-      return true;
-  }
+    if (email == "" || email.indexOf("@") == -1 || testmail(email)) {
+        champ.style.backgroundColor = "red";
+        erreur.textContent = "email invalide !";
+        erreur.style.color = "red";
+        return false;
+    } 
+    else {
+        champ.style.backgroundColor = "lightgreen";
+        erreur.textContent = "";
+        return true;
+    }
 }
 function isalpha(ch) {
-  let alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
-  for (let i = 0; i < ch.length; i++) {
-    if (alpha.indexOf(ch[i].toUpperCase()) == -1) {
-      return false;
+    let alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+    for (let i = 0; i < ch.length; i++) {
+        if (alpha.indexOf(ch[i].toUpperCase()) == -1) {
+        return false;
     }
-  }
+}
 }
 function testmail(m) {
-  let p = m.indexOf(".");
-  let f = m.length;
-  let ch1 = m.substr(p + 1);
-  if (ch1 != "fr" || ch1 != "com") {
-    return false;
-  }
+    let p = m.indexOf(".");
+    let f = m.length;
+    let ch1 = m.substr(p + 1);
+        if (ch1 != "fr" || ch1 != "com") {
+        return false;
+}
 }
 // page index 
 // ===== Compteurs animés (page Accueil) =====
@@ -461,17 +461,15 @@ function testmail(m) {
 function compter(id, fin, suffixe) {
     const element = document.getElementById(id);
     let nombre = 0;
-  
     const minuteur = setInterval(function () {
-      nombre = nombre + 1;
-      element.textContent = Math.round(fin * nombre / 40) + suffixe;
-  
-      if (nombre === 40) {
+        nombre = nombre + 1;
+        element.textContent = Math.round(fin * nombre / 40) + suffixe;
+        if (nombre === 40) {
         clearInterval(minuteur); // on arrête après 40 étapes
-      }
+        }
     }, 35);
-  }
-  
+}
+
   const chiffres = document.getElementById("chiffres");
   
   // Le "if" évite une erreur sur les autres pages
